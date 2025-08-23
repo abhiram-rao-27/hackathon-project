@@ -1,0 +1,5 @@
+flask
+flask-cors
+sqlite3
+openai
+python-dotenv

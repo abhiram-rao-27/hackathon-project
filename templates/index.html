@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en" id="html-root">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArtisanAI - AI-Powered Folk Art Platform</title>
+    <meta name="description" content="AI-powered platform empowering 500,000+ folk artists with intelligent pricing, cultural storytelling, and global market access">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎨</text></svg>">
+    
+    <!-- Flask static file links -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Language Selection -->
+    <div id="language-selector" class="language-selector">
+        <select id="language-dropdown" class="language-dropdown">
+            <option value="en">🇺🇸 English</option>
+            <option value="hi">🇮🇳 हिंदी (Hindi)</option>
+            <option value="kn">🇮🇳 ಕನ್ನಡ (Kannada)</option>
+            <option value="ta">🇮🇳 தமிழ் (Tamil)</option>
+        </select>
+    </div>
+
+    <!-- Folk Art Background Elements -->
+    <div class="folk-art-bg">
+        <div class="warli-patterns left-pattern"></div>
+        <div class="madhubani-patterns right-pattern"></div>
+        <div class="floating-elements">
+            <div class="element element-1">🎨</div>
+            <div class="element element-2">🖌️</div>
+            <div class="element element-3">🏺</div>
+            <div class="element element-4">🧵</div>
+            <div class="element element-5">🌸</div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>🤖 ArtisanAI</h2>
+                <span class="logo-subtitle">AI-Powered Heritage</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#trending" class="nav-link">🔥 Trending</a></li>
+                <li><a href="#artists" class="nav-link">Artists</a></li>
+                <li><a href="#marketplace" class="nav-link">Marketplace</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#quotes" class="nav-link">📜 Quotes</a></li>
+                <li><a href="#" class="nav-link cart-nav-btn" onclick="showCart()">
+                    🛒 Cart (<span id="cart-count-nav">0</span>)
+                </a></li>
+                <li><a href="#profile" class="login-btn nav-link" id="nav-login-btn">Profile</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">🚀 Revolutionary AI Platform</div>
+            <h1 class="hero-title">ArtisanAI: Intelligent Digital Marketing Ecosystem</h1>
+            <p class="hero-subtitle">Empowering 500,000+ rural folk artists with AI-powered storytelling, dynamic pricing, and export compliance to break free from poverty and reach global markets</p>
+            <div class="hero-buttons">
+                <button id="join-artist-btn" class="cta-btn primary">
+                    <span class="btn-icon">🎨</span>
+                    Join as Artist
+                </button>
+                <button id="explore-art-btn" class="cta-btn secondary">
+                    <span class="btn-icon">🔍</span>
+                    Explore Art
+                </button>
+            </div>
+        </div>
+        <div class="hero-stats">
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <h3>500K</h3>
+                <p>Rural Artists to Empower</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">💰</div>
+                <h3>12x</h3>
+                <p>Year-Round Income</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🎯</div>
+                <h3>90%</h3>
+                <p>Artist Profit Share</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW: Trending Section -->
+    <section id="trending" class="trending hidden">
+        <div class="container">
+            <button class="back-btn" onclick="showSection('home')">← Back to Home</button>
+            <div class="section-header">
+                <h2>🔥 Trending Artworks</h2>
+                <p class="section-subtitle">Discover the most sought-after folk art pieces in high demand</p>
+            </div>
+            
+            <div class="trending-carousel-container">
+                <div id="trending-carousel" class="trending-carousel">
+                    <div class="loading-message">🔥 Loading trending artworks...</div>
+                </div>
+                <div class="carousel-controls">
+                    <button class="carousel-btn prev" id="trending-prev">❮</button>
+                    <button class="carousel-btn next" id="trending-next">❯</button>
+                </div>
+            </div>
+            
+            <div class="trending-stats">
+                <div class="trend-stat">
+                    <div class="trend-icon">📈</div>
+                    <div class="trend-info">
+                        <h3>+125%</h3>
+                        <p>Demand Increase</p>
+                    </div>
+                </div>
+                <div class="trend-stat">
+                    <div class="trend-icon">🌍</div>
+                    <div class="trend-info">
+                        <h3>45</h3>
+                        <p>Countries Ordering</p>
+                    </div>
+                </div>
+                <div class="trend-stat">
+                    <div class="trend-icon">💎</div>
+                    <div class="trend-info">
+                        <h3>₹2.5L</h3>
+                        <p>Avg. Sale Price</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW: Ancient Quotes Section -->
+    <section id="quotes" class="quotes hidden">
+        <div class="container">
+            <button class="back-btn" onclick="showSection('home')">← Back to Home</button>
+            <div class="quotes-hero">
+                <h2>📜 Ancient Indian Wisdom on Art & Culture</h2>
+                <p class="quotes-subtitle">Timeless insights from India's greatest poets and philosophers celebrating our rich heritage</p>
+            </div>
+            
+            <div class="quotes-display-container">
+                <div class="quote-card">
+                    <div class="quote-content">
+                        <div class="quote-text" id="current-quote">Loading ancient wisdom...</div>
+                        <div class="quote-author" id="current-author">Ancient Indian Texts</div>
+                    </div>
+                    <div class="quote-ornament">🕉️</div>
+                </div>
+                
+                <div class="quote-navigation">
+                    <button class="quote-nav-btn" onclick="previousQuote()">◀ Previous</button>
+                    <div class="quote-indicator">
+                        <span id="quote-current">1</span> of <span id="quote-total">10</span>
+                    </div>
+                    <button class="quote-nav-btn" onclick="nextQuote()">Next ▶</button>
+                </div>
+            </div>
+            
+            <div class="heritage-showcase">
+                <div class="heritage-card">
+                    <div class="heritage-icon">🏛️</div>
+                    <h4>5000+ Years</h4>
+                    <p>of Artistic Heritage</p>
+                </div>
+                <div class="heritage-card">
+                    <div class="heritage-icon">📚</div>
+                    <h4>Ancient Texts</h4>
+                    <p>Celebrating Art & Beauty</p>
+                </div>
+                <div class="heritage-card">
+                    <div class="heritage-icon">🎭</div>
+                    <h4>Diverse Forms</h4>
+                    <p>of Cultural Expression</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>🚀 Revolutionary AI Features</h2>
+                <p class="section-subtitle">Three game-changing AI innovations transforming folk art marketing</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>AI Story Weaver</h3>
+                    <p>Automatically generates compelling cultural narratives using NLP, transforming simple artwork descriptions into emotionally engaging stories that command premium prices</p>
+                    <div class="feature-benefit">+40% Price Premium</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Dynamic Pricing Oracle</h3>
+                    <p>ML-powered market analysis predicts demand spikes and optimizes pricing based on global trends, festivals, and cultural events to maximize artist income</p>
+                    <div class="feature-benefit">+70% Revenue Increase</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌍</div>
+                    <h3>Cultural Context Matching</h3>
+                    <p>AI connects artwork themes with global events and celebrations, automatically targeting marketing to interested demographics worldwide</p>
+                    <div class="feature-benefit">3x Global Reach</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">✓</div>
+                    <h3>Smart Verification</h3>
+                    <p>Automatic verified badge system - 3+ artworks earns instant verification with premium marketplace positioning</p>
+                    <div class="feature-benefit">Instant Trust Badge</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🏆</div>
+                    <h3>Export Compliance</h3>
+                    <p>Guides artists in meeting international export standards with automatic "Export Ready" certification and 25% premium pricing</p>
+                    <div class="feature-benefit">+25% Export Premium</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📈</div>
+                    <h3>Market Analytics</h3>
+                    <p>Real-time insights on pricing trends, demand patterns, and optimal selling strategies powered by AI analysis</p>
+                    <div class="feature-benefit">Data-Driven Success</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Profile Section -->
+    <section id="profile" class="user-profile hidden">
+        <div class="container">
+            <button class="back-btn" onclick="showSection('home')">← Back to Home</button>
+            <div id="profile-content">
+                <!-- Profile content loaded via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Section -->
+    <section id="login" class="login-section hidden">
+        <div class="container">
+            <div class="login-container">
+                <div class="login-header">
+                    <h2>Welcome to ArtisanAI</h2>
+                    <p>Join the AI revolution in folk art marketing</p>
+                </div>
+                <div class="auth-tabs">
+                    <button id="login-tab" class="tab-btn active">Login</button>
+                    <button id="signup-tab" class="tab-btn">Join as Artist</button>
+                </div>
+
+                <!-- Login Form -->
+                <form id="login-form" class="auth-form">
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="login-email" placeholder="your@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="login-password" placeholder="Enter your password" required>
+                    </div>
+                    <button type="submit" class="submit-btn">Login to ArtisanAI</button>
+                </form>
+
+                <!-- Signup Form -->
+                <form id="signup-form" class="auth-form hidden">
+                    <div class="form-group">
+                        <label>Full Name *</label>
+                        <input type="text" id="signup-name" placeholder="Your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email *</label>
+                        <input type="email" id="signup-email" placeholder="your@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" id="signup-phone" placeholder="+91 12345 67890">
+                    </div>
+                    <div class="form-group">
+                        <label>Password *</label>
+                        <input type="password" id="signup-password" placeholder="Create password" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Confirm Password *</label>
+                        <input type="password" id="signup-confirm-password" placeholder="Confirm password" required>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="terms-agreement" required>
+                        <label for="terms-agreement">I agree to the Terms of Service and Privacy Policy</label>
+                    </div>
+                    <button type="submit" class="submit-btn">Create Artist Account</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Artists Section -->
+    <section id="artists" class="artists hidden">
+        <div class="container">
+            <button class="back-btn" onclick="showSection('home')">← Back to Home</button>
+            <div class="section-header">
+                <h2>🎨 Meet Our Talented Artists</h2>
+                <p>Discover master craftspeople preserving centuries-old traditions</p>
+            </div>
+            <div class="artist-filters">
+                <select id="artist-region-filter">
+                    <option value="">All Regions</option>
+                    <option value="North India">North India</option>
+                    <option value="South India">South India</option>
+                    <option value="East India">East India</option>
+                    <option value="West India">West India</option>
+                    <option value="Central India">Central India</option>
+                </select>
+                <select id="artist-artform-filter">
+                    <option value="">All Art Forms</option>
+                    <option value="Painting">Painting</option>
+                    <option value="Pottery">Pottery</option>
+                    <option value="Textile">Textiles</option>
+                    <option value="Embroidery">Embroidery</option>
+                </select>
+                <button id="clear-artist-filters" class="filter-clear-btn">Clear Filters</button>
+            </div>
+            <div id="artists-grid" class="artists-grid">
+                <div class="loading-message">🎨 Loading our talented artists...</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marketplace Section -->
+    <section id="marketplace" class="marketplace hidden">
+        <div class="container">
+            <button class="back-btn" onclick="showSection('home')">← Back to Home</button>
+            <div class="section-header">
+                <h2>🤖 AI-Enhanced Folk Art Marketplace</h2>
+                <p>Discover authentic artworks with AI-generated stories and optimal pricing</p>
+            </div>
+            <div class="filters">
+                <select id="region-filter">
+                    <option value="">All Regions</option>
+                    <option value="Rajasthan">Rajasthan</option>
+                    <option value="Gujarat">Gujarat</option>
+                    <option value="Maharashtra">Maharashtra</option>
+                    <option value="Bihar">Bihar</option>
+                    <option value="West Bengal">West Bengal</option>
+                </select>
+                <select id="artform-filter">
+                    <option value="">All Art Forms</option>
+                    <option value="painting">Painting</option>
+                    <option value="pottery">Pottery</option>
+                    <option value="textile">Textiles</option>
+                    <option value="embroidery">Embroidery</option>
+                </select>
+                <select id="price-filter">
+                    <option value="">All Prices</option>
+                    <option value="0-5000">Under ₹5,000</option>
+                    <option value="5000-15000">₹5,000 - ₹15,000</option>
+                    <option value="15000-50000">₹15,000 - ₹50,000</option>
+                    <option value="50000+">Above ₹50,000</option>
+                </select>
+                <button id="clear-filters-btn" class="filter-clear-btn">Clear Filters</button>
+            </div>
+            <div id="artwork-grid" class="artwork-grid">
+                <div class="loading-message">🏪 Loading AI-enhanced artworks...</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Complete About Section -->
+    <section id="about" class="about hidden">
+        <div class="container">
+            <button class="back-btn" onclick="showSection('home')">← Back to Home</button>
+            
+            <!-- Hero Section -->
+            <div class="about-hero">
+                <h2>ArtisanAI: Intelligent Digital Marketing Ecosystem</h2>
+                <p class="about-tagline">Empowering 500,000+ rural folk artists to break free from poverty through AI-powered market access and fair pricing</p>
+                <div class="hero-decoration">
+                    <div class="decoration-line"></div>
+                    <div class="decoration-symbol">🤖</div>
+                    <div class="decoration-line"></div>
+                </div>
+            </div>
+
+            <!-- Problem Statement -->
+            <div class="about-content">
+                <div class="about-cards">
+                    <div class="about-card crisis-card">
+                        <div class="card-icon">🚨</div>
+                        <h3>The Crisis We're Solving</h3>
+                        <p><strong>73% of folk artists have no access to wider markets</strong> due to limited digital literacy and geographic isolation. They earn income only <strong>5 months per year</strong> during festival seasons, leaving them in poverty the rest of the time.</p>
+                        <div class="impact-stats">
+                            <div class="impact-stat">
+                                <span class="stat-number">70%</span>
+                                <span class="stat-label">Lost Potential Earnings</span>
+                            </div>
+                            <div class="impact-stat">
+                                <span class="stat-number">60-80%</span>
+                                <span class="stat-label">Profits Taken by Middlemen</span>
+                            </div>
+                            <div class="impact-stat">
+                                <span class="stat-number">5</span>
+                                <span class="stat-label">Months of Income Per Year</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="about-card audience-card">
+                        <div class="card-icon">🎯</div>
+                        <h3>Our Target Audience</h3>
+                        <div class="audience-list">
+                            <div class="audience-item">
+                                <span class="audience-emoji">🎨</span>
+                                <div>
+                                    <strong>Primary:</strong> 500,000 rural folk artists lacking digital marketing skills
+                                </div>
+                            </div>
+                            <div class="audience-item">
+                                <span class="audience-emoji">🏛️</span>
+                                <div>
+                                    <strong>Secondary:</strong> Cultural tourism operators and experience companies
+                                </div>
+                            </div>
+                            <div class="audience-item">
+                                <span class="audience-emoji">💎</span>
+                                <div>
+                                    <strong>Tertiary:</strong> Art collectors and interior designers seeking authentic pieces
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mission-quote">
+                            "Every folk artist deserves to earn a living wage from their cultural heritage, not just survive on seasonal scraps."
+                        </div>
+                    </div>
+
+                    <div class="about-card urgency-card">
+                        <div class="card-icon">💡</div>
+                        <h3>Why This is Desperately Needed</h3>
+                        <p>Folk artists are trapped in a cycle of poverty, losing <strong>70% of potential earnings</strong> due to limited market access. Most rely on exploitative middlemen who take <strong>60-80% of profits</strong> while artists struggle with basic needs.</p>
+                        <p>Without intervention, entire art forms risk disappearing as young people abandon traditional crafts for urban jobs, breaking thousand-year-old cultural chains.</p>
+                    </div>
+                </div>
+
+                <!-- AI Features Section -->
+                <div class="about-features">
+                    <h2 class="section-title">🚀 Three Game-Changing AI Features</h2>
+                    
+                    <div class="features-showcase">
+                        <div class="feature-showcase ai-story">
+                            <div class="feature-visual">🤖📖</div>
+                            <div class="feature-content">
+                                <h4>AI Story Weaver</h4>
+                                <p><strong>Automatically generates compelling narratives</strong> about each artwork's cultural significance, artist's background, and technique using natural language processing. Creates emotional connections with buyers by transforming simple craft descriptions into captivating cultural stories that justify premium pricing.</p>
+                            </div>
+                        </div>
+
+                        <div class="feature-showcase ai-pricing">
+                            <div class="feature-visual">📊🔮</div>
+                            <div class="feature-content">
+                                <h4>Dynamic Pricing Oracle</h4>
+                                <p><strong>Machine learning analyzes global art market trends,</strong> festival calendars, and cultural events to optimize pricing and predict demand spikes. Maximizes artist income by identifying peak selling periods and adjusting prices based on real-time market data.</p>
+                            </div>
+                        </div>
+
+                        <div class="feature-showcase ai-matching">
+                            <div class="feature-visual">🌍🎭</div>
+                            <div class="feature-content">
+                                <h4>Cultural Context Matching</h4>
+                                <p><strong>AI matches artwork themes with relevant global events,</strong> holidays, and cultural celebrations. Automatically targets marketing to interested demographics worldwide, connecting Diwali diyas with Indian diaspora, wedding art with engaged couples, and spiritual pieces with meditation communities.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Flask JavaScript includes -->
+    <script src="{{ url_for('static', filename='js/translations.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
